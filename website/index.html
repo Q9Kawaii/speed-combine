@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Speed Combine: use all your internet connections at once</title>
+    <meta name="description" content="A small Windows app that combines Wi-Fi, network cable and phone internet for apps that open many connections." />
+    <meta name="theme-color" content="#f3eee3" />
+    <meta property="og:title" content="Speed Combine" />
+    <meta property="og:description" content="Use Wi-Fi, cable and phone internet at the same time on Windows." />
+    <meta property="og:image" content="https://q9kawaii.github.io/speed-combine/app.png" />
+    <link rel="icon" href="icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="#top">Speed Combine</a>
+      <nav aria-label="Page">
+        <a href="#works">What gets faster</a>
+        <a href="#specs">Specs</a>
+        <a href="https://github.com/Q9Kawaii/speed-combine">Source</a>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <!-- Two networks running into one line -->
+        <svg class="lanes" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g fill="none">
+            <path class="wifi" d="M-60 90H760C1000 90 960 420 1180 420H1700" />
+            <path class="phone" d="M-60 810H700C980 810 940 510 1180 510H1700" />
+            <path class="flow" d="M-60 90H760C1000 90 960 420 1180 420H1700" />
+            <path class="flow slow" d="M-60 810H700C980 810 940 510 1180 510H1700" />
+          </g>
+        </svg>
+        <div class="hero-text">
+          <h1>All your internet. At once.</h1>
+          <p class="lead">Speed Combine is a small Windows app. Press one button and your downloads use Wi-Fi, cable and phone internet together.</p>
+          <a class="button" href="https://github.com/Q9Kawaii/speed-combine/releases/latest/download/Speed-Combine-Setup.exe">Download for Windows</a>
+          <p class="meta">Windows 10 and 11 / <span data-size>103 MB</span> / Early version <span data-version>0.1.0</span></p>
+        </div>
+        <img class="shot" src="app.png" width="828" height="424" alt="Example of the app with Wi-Fi at 7.3 MB/s and a phone at 3.1 MB/s, together 10.4 MB/s." />
+      </section>
+
+      <section class="steps-section">
+        <h2>How to use it</h2>
+        <ol class="steps">
+          <li><h3>Connect</h3><p>Plug in a network cable, or connect your phone by USB and turn on USB tethering.</p></li>
+          <li><h3>Combine</h3><p>Press the button. The app finds your connections by itself and stays next to the clock.</p></li>
+          <li><h3>Download</h3><p>Use your PC as usual. If Steam was already open, restart it once.</p></li>
+        </ol>
+      </section>
+
+      <section id="works" class="works">
+        <h2>What gets faster</h2>
+        <p class="lead">Each connection an app opens goes through one network. Apps that open many connections gain the most.</p>
+        <table>
+          <thead><tr><th scope="col">What you do</th><th scope="col">With Combine on</th></tr></thead>
+          <tbody>
+            <tr><td>Several downloads or apps at once</td><td class="yes">Faster in total</td></tr>
+            <tr><td>Steam and launchers that open many connections</td><td class="yes">Made for this. Early version, results may vary</td></tr>
+            <tr><td>One large file</td><td class="yes">Faster if you paste its link into the app and the website allows it</td></tr>
+            <tr><td>One video in a browser</td><td>Usually the same</td></tr>
+            <tr><td>Online games and calls</td><td>The same</td></tr>
+            <tr><td>Microsoft Store</td><td>The same. It uses your normal connection</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="specs" class="specs">
+        <h2>Specs</h2>
+        <dl>
+          <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+          <div><dt>Connections</dt><dd>Wi-Fi, network cable, phone by USB or Bluetooth</dd></div>
+          <div><dt>Controls</dt><dd>On/off switch and speed limit for each</dd></div>
+          <div><dt>Servers</dt><dd>None. Traffic goes straight from your PC</dd></div>
+          <div><dt>Account</dt><dd>None</dd></div>
+          <div><dt>Admin rights</dt><dd>Not needed</dd></div>
+        </dl>
+        <div class="know">
+          <h3>Before you install</h3>
+          <ul>
+            <li>Phone internet uses your mobile data.</li>
+            <li>Combined traffic does not go through a VPN.</li>
+            <li>The installer is not signed yet, so Windows may show a blue warning. Choose More info, then Run anyway, if you downloaded it from this page.</li>
+          </ul>
+          <a class="button" href="https://github.com/Q9Kawaii/speed-combine/releases/latest/download/Speed-Combine-Setup.exe">Download for Windows</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="foot-row">
+        <p>© 2026 <a href="https://www.yashdingar.in">Yash Dingar</a> <span aria-hidden="true">/</span> End of file</p>
+        <nav aria-label="Yash Dingar">
+          <a href="https://www.yashdingar.in/lab">Security lab</a>
+          <a href="https://www.yashdingar.in/services">Services</a>
+          <a href="https://www.yashdingar.in/demos">Demos</a>
+          <a href="#top">Back to top ↑</a>
+        </nav>
+      </div>
+      <nav class="products" aria-label="Products">
+        <p>Products</p>
+        <a href="https://www.yashdingar.in/notes">Notes</a>
+        <a href="https://www.yashdingar.in/news">Update yourself</a>
+        <a href="https://www.yashdingar.in/design">Design</a>
+        <a href="https://steam.yashdingar.in">Games to buy</a>
+      </nav>
+      <p class="counts" id="visitors" aria-label="Unique visitors">
+        <span class="live"><i aria-hidden="true"></i><b data-v="live">–</b> live</span>
+        <span><b data-v="week">–</b> past week</span>
+        <span><b data-v="month">–</b> past month</span>
+        <span><b data-v="year">–</b> past year</span>
+        <span><b data-v="unique">–</b> all time</span>
+      </p>
+      <p class="fine">Unique visitors, counted with a random ID kept in your browser. Not affiliated with Valve or Microsoft.</p>
+    </footer>
+    <script src="visitors.js" defer></script>
+  </body>
+</html>

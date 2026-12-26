@@ -1,0 +1,60 @@
+{
+  "name": "speed-combine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Uses all your internet connections at once",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc && tsc -p src/renderer && vite build",
+    "start": "npm run build && electron .",
+    "demo": "npm run build && electron dist/test/demo-app.js",
+    "test": "tsc && node --test \"dist/test/*.test.js\"",
+    "installer": "npm run build && electron-builder --win && node website/prepare.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "productName": "Speed Combine",
+  "author": "Speed Combine",
+  "main": "dist/main/index.js",
+  "build": {
+    "appId": "com.speedcombine.app",
+    "productName": "Speed Combine",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/*.png",
+      "!dist/test",
+      "!dist/cli",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "artifactName": "Speed-Combine-Setup.${ext}",
+      "differentialPackage": false
+    },
+    "icon": "assets/icon.png",
+    "electronLanguages": [
+      "en-US"
+    ],
+    "compression": "maximum"
+  }
+}

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speed Combine: use all your internet connections at once</title>
     <meta name="description" content="A small Windows app that combines Wi-Fi, network cable and phone internet for apps that open many connections." />
-    <meta name="theme-color" content="#f3eee3" />
+    <meta name="theme-color" content="#ececec" />
     <meta property="og:title" content="Speed Combine" />
     <meta property="og:description" content="Use Wi-Fi, cable and phone internet at the same time on Windows." />
     <meta property="og:image" content="https://q9kawaii.github.io/speed-combine/app.png" />
@@ -25,17 +25,17 @@
 
     <main id="main">
       <section class="hero">
-        <!-- Two networks running into one line -->
-        <svg class="lanes" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-          <g fill="none">
-            <path class="wifi" d="M-60 90H760C1000 90 960 420 1180 420H1700" />
-            <path class="phone" d="M-60 810H700C980 810 940 510 1180 510H1700" />
-            <path class="flow" d="M-60 90H760C1000 90 960 420 1180 420H1700" />
-            <path class="flow slow" d="M-60 810H700C980 810 940 510 1180 510H1700" />
-          </g>
+        <svg class="shapes" viewBox="0 0 600 420" aria-hidden="true">
+          <circle cx="410" cy="150" r="130" fill="#ff3b14" />
+          <path d="M60 60h150v150H60z" fill="#111" />
+          <path d="M210 210h110v110H210z" fill="none" stroke="#111" stroke-width="10" />
+          <path d="M410 280a110 110 0 0 1 0-220z" fill="#111" />
+          <path d="M470 400l65-112 65 112z" fill="#8a8a8a" />
+          <path d="M20 330l40-40 40 40 40-40 40 40" fill="none" stroke="#111" stroke-width="14" />
+          <g fill="#111"><circle cx="350" cy="350" r="7" /><circle cx="380" cy="350" r="7" /><circle cx="410" cy="350" r="7" /><circle cx="350" cy="380" r="7" /><circle cx="380" cy="380" r="7" /><circle cx="410" cy="380" r="7" /></g>
         </svg>
+        <h1>All your internet. At once.</h1>
         <div class="hero-text">
-          <h1>All your internet. At once.</h1>
           <p class="lead">Speed Combine is a small Windows app. Press one button and your downloads use Wi-Fi, cable and phone internet together.</p>
           <a class="button" href="https://github.com/Q9Kawaii/speed-combine/releases/latest/download/Speed-Combine-Setup.exe">Download for Windows</a>
           <p class="meta">Windows 10 and 11 / <span data-size>103 MB</span> / Early version <span data-version>0.1.0</span></p>
@@ -44,6 +44,7 @@
       </section>
 
       <section class="steps-section">
+        <svg class="deco stairs" viewBox="0 0 240 160" aria-hidden="true"><path d="M0 160v-40h60V80h60V40h60V0h60v160z" fill="#ff3b14" /></svg>
         <h2>How to use it</h2>
         <ol class="steps">
           <li><h3>Connect</h3><p>Plug in a network cable, or connect your phone by USB and turn on USB tethering.</p></li>
@@ -53,6 +54,7 @@
       </section>
 
       <section id="works" class="works">
+        <svg class="deco" viewBox="0 0 260 180" aria-hidden="true"><path d="M20 160a80 80 0 0 1 160 0z" fill="#111" /><path d="M190 20h16v24h24v16h-24v24h-16V60h-24V44h24z" fill="#ff3b14" /><path d="M210 110h50v50h-50z" fill="#8a8a8a" /></svg>
         <h2>What gets faster</h2>
         <p class="lead">Each connection an app opens goes through one network. Apps that open many connections gain the most.</p>
         <table>
@@ -69,6 +71,7 @@
       </section>
 
       <section id="specs" class="specs">
+        <svg class="deco" viewBox="0 0 260 180" aria-hidden="true"><circle cx="66" cy="110" r="50" fill="none" stroke="#111" stroke-width="22" /><path d="M140 160V20l110 140z" fill="#ff3b14" /><path d="M20 20h90v12H20z" fill="#8a8a8a" /></svg>
         <h2>Specs</h2>
         <dl>
           <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
@@ -107,15 +110,7 @@
         <a href="https://www.yashdingar.in/design">Design</a>
         <a href="https://steam.yashdingar.in">Games to buy</a>
       </nav>
-      <p class="counts" id="visitors" aria-label="Unique visitors">
-        <span class="live"><i aria-hidden="true"></i><b data-v="live">–</b> live</span>
-        <span><b data-v="week">–</b> past week</span>
-        <span><b data-v="month">–</b> past month</span>
-        <span><b data-v="year">–</b> past year</span>
-        <span><b data-v="unique">–</b> all time</span>
-      </p>
-      <p class="fine">Unique visitors, counted with a random ID kept in your browser. Not affiliated with Valve or Microsoft.</p>
+      <p class="fine">Not affiliated with Valve or Microsoft.</p>
     </footer>
-    <script src="visitors.js" defer></script>
   </body>
 </html>

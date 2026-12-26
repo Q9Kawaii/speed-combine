@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Speed Combine: use all your internet connections at once</title>
     <meta name="description" content="A small Windows app that combines Wi-Fi, network cable and phone internet for apps that open many connections." />
-    <meta name="theme-color" content="#ececec" />
+    <meta name="theme-color" content="#050505" />
     <meta property="og:title" content="Speed Combine" />
     <meta property="og:description" content="Use Wi-Fi, cable and phone internet at the same time on Windows." />
     <meta property="og:image" content="https://q9kawaii.github.io/speed-combine/app.png" />
@@ -14,6 +14,11 @@
   </head>
   <body id="top">
     <a class="skip" href="#main">Skip to content</a>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="bar bar-top" aria-hidden="true"></div>
+    <div class="bar bar-bottom" aria-hidden="true"></div>
+
     <header>
       <a class="brand" href="#top">Speed Combine</a>
       <nav aria-label="Page">
@@ -25,94 +30,94 @@
 
     <main id="main">
       <section class="hero">
-        <svg class="shapes" viewBox="0 0 600 420" aria-hidden="true">
-          <circle cx="410" cy="150" r="130" fill="#ff3b14" />
-          <path d="M60 60h150v150H60z" fill="#111" />
-          <path d="M210 210h110v110H210z" fill="none" stroke="#111" stroke-width="10" />
-          <path d="M410 280a110 110 0 0 1 0-220z" fill="#111" />
-          <path d="M470 400l65-112 65 112z" fill="#8a8a8a" />
-          <path d="M20 330l40-40 40 40 40-40 40 40" fill="none" stroke="#111" stroke-width="14" />
-          <g fill="#111"><circle cx="350" cy="350" r="7" /><circle cx="380" cy="350" r="7" /><circle cx="410" cy="350" r="7" /><circle cx="350" cy="380" r="7" /><circle cx="380" cy="380" r="7" /><circle cx="410" cy="380" r="7" /></g>
-        </svg>
-        <h1>All your internet. At once.</h1>
-        <div class="hero-text">
-          <p class="lead">Speed Combine is a small Windows app. Press one button and your downloads use Wi-Fi, cable and phone internet together.</p>
-          <a class="button" href="https://github.com/Q9Kawaii/speed-combine/releases/latest/download/Speed-Combine-Setup.exe">Download for Windows</a>
-          <p class="meta">Windows 10 and 11 / <span data-size>103 MB</span> / Early version <span data-version>0.2.0</span></p>
-        </div>
-        <img class="shot" src="app.png" width="828" height="424" alt="Example of the app with Wi-Fi at 7.3 MB/s and a phone at 3.1 MB/s, together 10.4 MB/s." />
+        <h1>All your internet. <span>At once.</span></h1>
+        <p class="lead">A small Windows app that lets your downloads use Wi-Fi, cable and phone internet together.</p>
+        <a class="button" href="https://github.com/Q9Kawaii/speed-combine/releases/latest/download/Speed-Combine-Setup.exe">Download for Windows</a>
+        <p class="meta">Windows 10 and 11, <span data-size>103 MB</span>, early version <span data-version>0.2.0</span></p>
       </section>
 
-      <section class="steps-section">
-        <svg class="deco stairs" viewBox="0 0 240 160" aria-hidden="true"><path d="M0 160v-40h60V80h60V40h60V0h60v160z" fill="#ff3b14" /></svg>
-        <h2>How to use it</h2>
-        <ol class="steps">
-          <li><h3>Connect</h3><p>Plug in a network cable, or connect your phone by USB and turn on USB tethering.</p></li>
-          <li><h3>Combine</h3><p>Press the button. The app finds your connections by itself and stays next to the clock.</p></li>
-          <li><h3>Download</h3><p>Use your PC as usual. If Steam was already open, restart it once.</p></li>
-        </ol>
+      <div id="steps">
+        <section class="shot-text">
+          <h2>Connect</h2>
+          <p>Plug in a network cable, or connect your phone by USB and turn on USB tethering.</p>
+        </section>
+        <section class="shot-text">
+          <h2>Combine</h2>
+          <p>Press the button. The app finds your connections by itself and stays next to the clock.</p>
+        </section>
+        <section class="shot-text">
+          <h2>Download</h2>
+          <p>Use your PC as usual. If Steam was already open, restart it once.</p>
+        </section>
+      </div>
+
+      <section class="reveal">
+        <img src="app.png" width="828" height="424" alt="Example of the app with Wi-Fi at 7.3 MB/s and a phone at 3.1 MB/s, together 10.4 MB/s." />
       </section>
 
-      <section id="works" class="works">
-        <svg class="deco" viewBox="0 0 260 180" aria-hidden="true"><path d="M20 160a80 80 0 0 1 160 0z" fill="#111" /><path d="M190 20h16v24h24v16h-24v24h-16V60h-24V44h24z" fill="#ff3b14" /><path d="M210 110h50v50h-50z" fill="#8a8a8a" /></svg>
-        <h2>What gets faster</h2>
-        <p class="lead">Each connection an app opens goes through one network. Apps that open many connections gain the most.</p>
-        <table>
-          <thead><tr><th scope="col">What you do</th><th scope="col">With Combine on</th></tr></thead>
-          <tbody>
-            <tr><td>Several downloads or apps at once</td><td class="yes">Faster in total</td></tr>
-            <tr><td>Steam and launchers that open many connections</td><td class="yes">Made for this. Early version, results may vary</td></tr>
-            <tr><td>One large file</td><td class="yes">Faster if you paste its link into the app and the website allows it</td></tr>
-            <tr><td>One video in a browser</td><td>Usually the same</td></tr>
-            <tr><td>Online games and calls</td><td>The same</td></tr>
-            <tr><td>Microsoft Store</td><td>The same. It uses your normal connection</td></tr>
-          </tbody>
-        </table>
-      </section>
+      <div class="solid">
+        <section id="works">
+          <h2>What gets faster</h2>
+          <p class="lead">Each connection an app opens goes through one network. Apps that open many connections gain the most.</p>
+          <table>
+            <thead><tr><th scope="col">What you do</th><th scope="col">With Combine on</th></tr></thead>
+            <tbody>
+              <tr class="yes"><td>Several downloads or apps at once</td><td>Faster in total</td></tr>
+              <tr class="yes"><td>Steam and launchers that open many connections</td><td>Made for this. Early version, results may vary</td></tr>
+              <tr class="yes"><td>One large file</td><td>Faster if you paste its link into the app and the website allows it</td></tr>
+              <tr><td>One video in a browser</td><td>Usually the same</td></tr>
+              <tr><td>Online games and calls</td><td>The same</td></tr>
+              <tr><td>Microsoft Store</td><td>The same. It uses your normal connection</td></tr>
+            </tbody>
+          </table>
+        </section>
 
-      <section id="specs" class="specs">
-        <svg class="deco" viewBox="0 0 260 180" aria-hidden="true"><circle cx="66" cy="110" r="50" fill="none" stroke="#111" stroke-width="22" /><path d="M140 160V20l110 140z" fill="#ff3b14" /><path d="M20 20h90v12H20z" fill="#8a8a8a" /></svg>
-        <h2>Specs</h2>
-        <dl>
-          <div><dt>Version</dt><dd><span data-version>0.2.0</span> (<a href="https://github.com/Q9Kawaii/speed-combine/releases">all versions</a>)</dd></div>
-          <div><dt>Updates</dt><dd>Right-click the tray icon, then Check for updates</dd></div>
-          <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
-          <div><dt>Connections</dt><dd>Wi-Fi, network cable, phone by USB or Bluetooth</dd></div>
-          <div><dt>Controls</dt><dd>On/off switch and speed limit for each</dd></div>
-          <div><dt>Servers</dt><dd>None. Traffic goes straight from your PC</dd></div>
-          <div><dt>Account</dt><dd>None</dd></div>
-          <div><dt>Admin rights</dt><dd>Not needed</dd></div>
-        </dl>
-        <div class="know">
-          <h3>Before you install</h3>
+        <section id="specs">
+          <h2>Specs</h2>
+          <dl>
+            <div><dt>Version</dt><dd><span data-version>0.2.0</span> (<a href="https://github.com/Q9Kawaii/speed-combine/releases">all versions</a>)</dd></div>
+            <div><dt>Updates</dt><dd>Right-click the tray icon, then Check for updates</dd></div>
+            <div><dt>System</dt><dd>Windows 10 or 11, 64-bit</dd></div>
+            <div><dt>Connections</dt><dd>Wi-Fi, network cable, phone by USB or Bluetooth</dd></div>
+            <div><dt>Controls</dt><dd>On/off switch and speed limit for each</dd></div>
+            <div><dt>Servers</dt><dd>None. Traffic goes straight from your PC</dd></div>
+            <div><dt>Account</dt><dd>None</dd></div>
+            <div><dt>Admin rights</dt><dd>Not needed</dd></div>
+          </dl>
+        </section>
+
+        <section class="know">
+          <h2>Before you install</h2>
           <ul>
             <li>Phone internet uses your mobile data.</li>
             <li>Combined traffic does not go through a VPN.</li>
-            <li>The installer is not signed yet, so Windows may show a blue warning. Choose More info, then Run anyway, if you downloaded it from this page.</li>
+            <li>The installer is not signed yet, so Windows may show a warning. Choose More info, then Run anyway, if you downloaded it from this page.</li>
           </ul>
           <a class="button" href="https://github.com/Q9Kawaii/speed-combine/releases/latest/download/Speed-Combine-Setup.exe">Download for Windows</a>
-        </div>
-      </section>
-    </main>
+        </section>
 
-    <footer>
-      <div class="foot-row">
-        <p>© 2026 <a href="https://www.yashdingar.in">Yash Dingar</a> <span aria-hidden="true">/</span> End of file</p>
-        <nav aria-label="Yash Dingar">
-          <a href="https://www.yashdingar.in/lab">Security lab</a>
-          <a href="https://www.yashdingar.in/services">Services</a>
-          <a href="https://www.yashdingar.in/demos">Demos</a>
-          <a href="#top">Back to top ↑</a>
-        </nav>
+        <footer>
+          <div class="foot-row">
+            <p>© 2026 <a href="https://www.yashdingar.in">Yash Dingar</a> <span aria-hidden="true">/</span> End of file</p>
+            <nav aria-label="Yash Dingar">
+              <a href="https://www.yashdingar.in/lab">Security lab</a>
+              <a href="https://www.yashdingar.in/services">Services</a>
+              <a href="https://www.yashdingar.in/demos">Demos</a>
+              <a href="#top">Back to top ↑</a>
+            </nav>
+          </div>
+          <nav class="products" aria-label="Products">
+            <p>Products</p>
+            <a href="https://www.yashdingar.in/notes">Notes</a>
+            <a href="https://www.yashdingar.in/news">Update yourself</a>
+            <a href="https://www.yashdingar.in/design">Design</a>
+            <a href="https://steam.yashdingar.in">Games to buy</a>
+          </nav>
+          <p class="fine">Not affiliated with Valve or Microsoft.</p>
+        </footer>
       </div>
-      <nav class="products" aria-label="Products">
-        <p>Products</p>
-        <a href="https://www.yashdingar.in/notes">Notes</a>
-        <a href="https://www.yashdingar.in/news">Update yourself</a>
-        <a href="https://www.yashdingar.in/design">Design</a>
-        <a href="https://steam.yashdingar.in">Games to buy</a>
-      </nav>
-      <p class="fine">Not affiliated with Valve or Microsoft.</p>
-    </footer>
+    </main>
+    <button id="motion" type="button">Pause motion</button>
+    <script src="scene.js" defer></script>
   </body>
 </html>

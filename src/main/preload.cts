@@ -22,5 +22,6 @@ contextBridge.exposeInMainWorld('app', {
   showInFolder: call('showInFolder'),
   setNetwork: call('setNetwork'),
   chooseFolder: call('chooseFolder'),
+  checkForUpdates: call('checkForUpdates'),
   clipboardLink: call('clipboardLink'),
 });

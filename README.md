@@ -14,6 +14,15 @@ stop, quit, or if the app crashes. Combined traffic does not go through a VPN.
 
 This is an early version. If something does not work with Steam or another app, please open an issue.
 
+## Releasing an update
+
+1. Raise `version` in `package.json`, then run `npm install` and `npm run installer`.
+2. Commit and push. The page shows the new version.
+3. `gh release create v<version> release/Speed-Combine-Setup.exe`
+
+Installed copies find it through **Check for updates** in the tray menu. The tag must be the version
+with a `v` in front, and the file name must stay the same.
+
 ## Development
 
 Needs Node.js 22 or newer.

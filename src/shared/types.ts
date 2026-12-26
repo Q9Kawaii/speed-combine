@@ -39,6 +39,9 @@ export interface CombineView {
 }
 
 export interface AppState {
+  version: string;
+  /** Set while an update is being looked for or downloaded. */
+  update?: string;
   combine: CombineView;
   networks: NetworkView[];
   downloads: DownloadView[];
@@ -60,6 +63,7 @@ export interface AppApi {
   showInFolder(id: number): Promise<void>;
   setNetwork(name: string, change: { enabled?: boolean; limit?: number }): Promise<void>;
   chooseFolder(): Promise<void>;
+  checkForUpdates(): Promise<void>;
   /** The copied link, if the clipboard holds one. */
   clipboardLink(): Promise<string | undefined>;
 }

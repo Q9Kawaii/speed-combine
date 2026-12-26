@@ -65,6 +65,9 @@ async function pretendDownload(port: number): Promise<void> {
 server.listen(8099, '127.0.0.1', async () => {
   await app.whenReady();
   await startApp({
+    // For testing updates: pretend to be an old version and do not install anything.
+    version: process.env.DEMO_VERSION ?? 'demo',
+    runInstaller: (file) => console.log(`would install ${file}`),
     // Leaves the real Windows settings alone and pretends to be Steam instead.
     systemProxy: {
       conflict: () => undefined,

@@ -42,6 +42,10 @@ export function App() {
         <button className="quiet" onClick={() => void window.app.chooseFolder()}>
           Change folder
         </button>
+        <span className="version">Version {state.version}</span>
+        <button className="quiet" disabled={!!state.update} onClick={() => void window.app.checkForUpdates()}>
+          {state.update ?? 'Check for updates'}
+        </button>
       </footer>
     </main>
   );

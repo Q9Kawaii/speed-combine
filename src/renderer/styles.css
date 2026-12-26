@@ -95,8 +95,9 @@ details p { color: var(--ink-2); }
 .download { display: flex; align-items: center; gap: 8px; padding: 14px 12px 14px 20px; }
 .grow { flex: 1; min-width: 0; }
 .download .muted, .download .problem { font-size: 15px; }
-footer { display: flex; align-items: center; gap: 8px; color: var(--ink-2); font-size: 15px; }
+footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--ink-2); font-size: 15px; }
 footer span { overflow-wrap: anywhere; }
+footer .version { margin-left: auto; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 600px) {

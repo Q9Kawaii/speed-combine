@@ -29,12 +29,15 @@ export interface SystemProxyControl {
   restore(): void;
 }
 
+/** The app adds its version and update status. */
+export type ManagerState = Omit<AppState, 'version' | 'update'>;
+
 export interface ManagerOptions {
   settingsFile: string;
   defaultFolder: string;
   listNetworks: () => Promise<Network[]>;
   systemProxy: SystemProxyControl;
-  onChange: (state: AppState) => void;
+  onChange: (state: ManagerState) => void;
 }
 
 /** Turns engine errors into something anyone can act on. */
@@ -136,12 +139,28 @@ export class Manager {
     }
   }
 
+  /** Downloads one file outside the list, over every network. Used for app updates. */
+  async fetchFile(url: string, directory: string, onProgress: (fraction: number) => void): Promise<string> {
+    const networks = this.usable();
+    if (!networks.some((n) => n.enabled)) throw new Error('no internet connection');
+    const download = new Download({ url, directory, networks });
+    const timer = setInterval(() => {
+      const { done, size } = download.snapshot();
+      if (size) onProgress(done / size);
+    }, 500);
+    try {
+      return await download.run();
+    } finally {
+      clearInterval(timer);
+    }
+  }
+
   /** Immediate version for when Windows is shutting down. */
   restoreConnection(): void {
     this.options.systemProxy.restore();
   }
 
-  state(): AppState {
+  state(): ManagerState {
     const relay = this.relay?.snapshot();
     const live = this.current?.item.download?.snapshot();
     return {

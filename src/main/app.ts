@@ -1,13 +1,19 @@
 import { app, BrowserWindow, clipboard, dialog, ipcMain, Menu, Notification, powerSaveBlocker, shell, Tray } from 'electron';
+import { spawn } from 'node:child_process';
+import { rm } from 'node:fs/promises';
 import path from 'node:path';
 import { listNetworks, type Network } from '../engine/adapters.js';
 import type { AppState } from '../shared/types.js';
-import { Manager, type SystemProxyControl } from './manager.js';
+import { Manager, type ManagerState, type SystemProxyControl } from './manager.js';
 import { SystemProxy } from './system-proxy.js';
+import { findUpdate, matchesHash } from './updater.js';
 
 export interface AppOptions {
   listNetworks?: () => Promise<Network[]>;
   systemProxy?: SystemProxyControl;
+  /** Replaced only for testing updates. */
+  version?: string;
+  runInstaller?: (file: string) => void;
   readClipboard?: () => string | Promise<string>;
 }
 
@@ -17,6 +23,8 @@ export async function startApp(options: AppOptions = {}): Promise<void> {
   let blocker: number | undefined;
   let quitting = false;
   let explainedTray = false;
+  let updateStatus: string | undefined;
+  const version = options.version ?? app.getVersion();
   const showWindow = () => {
     if (win?.isMinimized()) win.restore();
     win?.show();
@@ -37,7 +45,7 @@ export async function startApp(options: AppOptions = {}): Promise<void> {
     systemProxy:
       options.systemProxy ?? new SystemProxy(path.join(app.getPath('userData'), 'connection-backup.json')),
     onChange: (state) => {
-      updateTray(state);
+      updateTray();
       const running = state.downloads.find((d) => d.status === 'running');
       // Keep the PC awake while downloading.
       if (running && blocker === undefined) blocker = powerSaveBlocker.start('prevent-app-suspension');
@@ -47,23 +55,30 @@ export async function startApp(options: AppOptions = {}): Promise<void> {
       }
       if (!win || win.isDestroyed()) return;
       win.setProgressBar(running ? (running.size ? running.done / running.size : 2) : -1);
-      win.webContents.send('state', state);
+      win.webContents.send('state', withVersion(state));
     },
   });
+
+  const withVersion = (state: ManagerState): AppState => ({ ...state, version, update: updateStatus });
 
   // ---- Tray ----
 
   const assets = path.join(import.meta.dirname, '../../assets');
   const tray = new Tray(path.join(assets, 'tray.png'));
-  let shown: boolean | undefined;
-  function updateTray({ combine }: AppState): void {
-    if (combine.on === shown) return;
-    shown = combine.on;
-    tray.setToolTip(combine.on ? 'Speed Combine: on' : 'Speed Combine: off');
+  let shown = '';
+  function updateTray(): void {
+    const { combine } = manager.state();
+    const now = `${combine.on} ${updateStatus}`;
+    if (now === shown) return;
+    shown = now;
+    tray.setToolTip(`Speed Combine ${version}: ${combine.on ? 'on' : 'off'}`);
     tray.setContextMenu(
       Menu.buildFromTemplate([
         { label: combine.on ? 'Stop combining' : 'Combine', click: () => void toggle(!combine.on) },
         { label: 'Open', click: showWindow },
+        { type: 'separator' },
+        { label: `Version ${version}`, enabled: false },
+        { label: updateStatus ?? 'Check for updates', enabled: !updateStatus, click: () => void checkForUpdates() },
         { type: 'separator' },
         { label: 'Quit', click: () => void quit() },
       ]),
@@ -73,8 +88,9 @@ export async function startApp(options: AppOptions = {}): Promise<void> {
     const problem = await manager.setCombine(on);
     if (problem) dialog.showErrorBox('Could not combine', problem);
   };
-  const quit = async () => {
-    if (quitting) return;
+  /** Resolves with false if the user chose to keep a download running. */
+  const quit = async (beforeExit?: () => void): Promise<boolean> => {
+    if (quitting) return false;
     if (manager.busy) {
       showWindow();
       const choice = dialog.showMessageBoxSync(win!, {
@@ -85,18 +101,87 @@ export async function startApp(options: AppOptions = {}): Promise<void> {
         defaultId: 0,
         cancelId: 0,
       });
-      if (choice === 0) return;
+      if (choice === 0) return false;
     }
     quitting = true;
     await manager.close().catch(console.error);
+    beforeExit?.();
     app.quit();
+    return true;
   };
+
+  // ---- Updates ----
+
+  const updateFolder = path.join(app.getPath('temp'), 'speed-combine-update');
+  const setUpdateStatus = (status: string | undefined) => {
+    updateStatus = status;
+    updateTray();
+    if (win && !win.isDestroyed()) win.webContents.send('state', withVersion(manager.state()));
+  };
+  const ask = async (message: string, detail: string, buttons: string[]) => {
+    const { response } = await dialog.showMessageBox({
+      type: 'info',
+      title: 'Speed Combine',
+      message,
+      detail,
+      buttons,
+      defaultId: 0,
+      cancelId: buttons.length - 1,
+      noLink: true,
+    });
+    return response === 0;
+  };
+  const checkForUpdates = async () => {
+    if (updateStatus) return;
+    setUpdateStatus('Checking for updates...');
+    try {
+      const update = await findUpdate(version);
+      if (!update) {
+        setUpdateStatus(undefined);
+        await ask('You have the latest version', `Version ${version}`, ['OK']);
+        return;
+      }
+      const yes = await ask(
+        `Version ${update.version} is available`,
+        `You have version ${version}. The app will close, update itself and open again.`,
+        ['Update now', 'Later'],
+      );
+      if (!yes) return;
+      setUpdateStatus('Downloading update...');
+      await rm(updateFolder, { recursive: true, force: true });
+      const file = await manager.fetchFile(update.url, updateFolder, (fraction) =>
+        setUpdateStatus(`Downloading update: ${Math.floor(fraction * 100)}%`),
+      );
+      if (!(await matchesHash(file, update.sha256))) {
+        await rm(updateFolder, { recursive: true, force: true });
+        throw new Error('the downloaded file is damaged');
+      }
+      const runInstaller =
+        options.runInstaller ??
+        ((installer: string) => spawn(installer, ['--updated'], { detached: true, stdio: 'ignore' }).unref());
+      await quit(() => runInstaller(file));
+    } catch (error) {
+      console.error('Update failed:', error);
+      setUpdateStatus(undefined);
+      await ask(
+        'Could not update',
+        `Check your internet connection and try again. You still have version ${version}.\n\nReason: ${(error as Error).message}`,
+        ['OK'],
+      );
+    } finally {
+      if (!quitting) setUpdateStatus(undefined);
+    }
+  };
+  // The installer from the last update is no longer needed.
+  void rm(updateFolder, { recursive: true, force: true }).catch(() => {});
+
   tray.on('click', showWindow);
-  updateTray(manager.state());
+  updateTray();
 
   const handle = (channel: string, run: (...args: any[]) => unknown) =>
     ipcMain.handle(channel, (_event, ...args) => run(...args));
-  handle('getState', () => manager.state());
+  handle('getState', () => withVersion(manager.state()));
+  handle('checkForUpdates', () => void checkForUpdates());
   handle('setCombine', (on) => manager.setCombine(on === true));
   handle('add', (url) => manager.add(String(url)));
   handle('cancel', (id) => manager.cancel(Number(id)));

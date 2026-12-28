@@ -34,7 +34,8 @@ a { color: inherit; text-underline-offset: 4px; }
 header { position: fixed; z-index: 5; top: 0; left: 0; right: 0; height: var(--bars); padding: 0 var(--pad); display: flex; align-items: center; justify-content: space-between; font-size: 16px; }
 header a { text-decoration: none; padding: 8px 0; }
 header a:hover { color: var(--bold); }
-.brand { font-weight: 500; }
+.brand { font-weight: 500; margin: 0; }
+.by { margin-left: 6px; font-weight: 400; color: var(--soft); }
 header nav { display: flex; gap: 32px; color: var(--soft); }
 #motion { position: fixed; z-index: 5; right: var(--pad); bottom: calc(var(--bars) / 2); transform: translateY(50%); font: inherit; font-size: 14px; color: var(--soft); background: none; border: 0; padding: 6px 0; cursor: pointer; }
 #motion:hover { color: var(--white); }

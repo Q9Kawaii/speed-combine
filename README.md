@@ -2,7 +2,7 @@
 
 A small Windows app that uses Wi-Fi, network cable and phone internet at the same time.
 
-**[Download and details](https://q9kawaii.github.io/speed-combine/)**
+**[Download and details](https://speedcombine.yashdingar.in/)**
 
 Press **Combine** and Windows sends app traffic through a relay on your own PC, which spreads the
 connections over every network you have. Apps that open many connections gain the most. A single
